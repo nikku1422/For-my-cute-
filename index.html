@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Mandhak 🐸💕</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            position: relative;
+            cursor: none;
+        }
+
+        /* Animated Background Elements */
+        .frog { 
+            position: absolute; 
+            font-size: 4rem; 
+            animation: float 6s ease-in-out infinite;
+            z-index: 10;
+        }
+        .panda { 
+            position: absolute; 
+            font-size: 3.5rem; 
+            animation: float 8s ease-in-out infinite reverse;
+            z-index: 10;
+        }
+        .dreamcatcher {
+            position: absolute;
+            font-size: 3rem;
+            animation: rotateDream 12s linear infinite;
+            z-index: 10;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        @keyframes rotateDream {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Rain Effect */
+        .rain {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+        .raindrop {
+            position: absolute;
+            width: 2px;
+            height: 50px;
+            background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.6));
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-100vh); opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+
+        /* Wind Effect */
+        .wind {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 6;
+        }
+        .leaf {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: windBlow 15s linear infinite;
+        }
+
+        @keyframes windBlow {
+            0% { transform: translateX(-100vw) translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateX(100vw) translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Main Content */
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            position: relative;
+            z-index: 20;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .heart-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,182,193,0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform: scale(0.7);
+            z-index: 30;
+            border-radius: 20px;
+        }
+
+        .heart-overlay.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2rem, 8vw, 4rem);
+            color: #fff;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .click-hint {
+            font-size: 1.2rem;
+            color: #ffd700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 40px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .click-btn {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255,107,157,0.4);
+            transition: all 0.3s ease;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .click-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255,107,157,0.6);
+        }
+
+        .click-btn:active {
+            transform: translateY(-2px);
+        }
+
+        /* Message Content */
+        .message {
+            max-width: 800px;
+            line-height: 1.8;
+            color: #333;
+            font-size: 1.2rem;
+            padding: 40px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .english-msg {
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .urdu-msg {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            font-size: 1.4rem;
+            color: #8b4513;
+            background: linear-gradient(45deg, #ffe4b5, #ffdab9);
+            padding: 25px;
+            border-radius: 20px;
+            border: 3px solid #ff8c00;
+            margin-top: 20px;
+        }
+
+        .cute-emojis {
+            font-size: 2rem;
+            margin: 20px 0;
+            animation: sparkle 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes sparkle {
+            0% { transform: scale(1) rotate(-5deg); }
+            100% { transform: scale(1.1) rotate(5deg); }
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #ff6b9d, transparent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1000;
+            mix-blend-mode: difference;
+            transition: transform 0.1s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .message { font-size: 1rem; padding: 20px; }
+            .frog, .panda, .dreamcatcher { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Animations -->
+    <div class="frog" style="top: 20%; left: 10%; animation-delay: 0s;">🐸</div>
+    <div class="panda" style="top: 60%; right: 15%; animation-delay: 2s;">🐼</div>
+    <div class="dreamcatcher" style="top: 10%; right: 20%; animation-delay: 4s;">🕸️✨</div>
+    <div class="dreamcatcher" style="bottom: 20%; left: 20%; animation-delay: 6s;">🕯️🌙</div>
+
+    <!-- Rain Effect -->
+    <div class="rain" id="rain"></div>
+    
+    <!-- Wind Effect -->
+    <div class="wind" id="wind"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="title">To My Mandhak 🐸💖</div>
+        <div class="click-hint">✨ Click the button to read my heart... 💕</div>
+        <button class="click-btn" onclick="openMessage()">💌 Open Love Letter 💌</button>
+    </div>
+
+    <!-- Heart Overlay Message -->
+    <div class="heart-overlay" id="heartOverlay">
+        <div class="message">
+            <div class="cute-emojis">💕🐸🐼✨🕯️🌸💖</div>
+            
+            <div class="english-msg">
+                <p><strong>To my Mandhak 🐸,</strong></p>
+                <p>You make me feel like the <span style="color: #ff69b4; font-weight: bold;">luckiest girl</span> by treating me like a princess 👑💕</p>
+                <p>We have our bad days where we argue and I end up crying 😢, and I wish you wouldn't leave my side when I'm sad 💔</p>
+                <p>But at the end of the day, I know <strong>no one else cares for me as deeply as you do</strong> 🥰</p>
+                <p>You're the <span style="color: #ff1493; font-size: 1.3em;">BEST</span>, and you're my <strong>special one</strong> 🌟💎</p>
+            </div>
+
+            <div class="urdu-msg">
+                <div style="font-size: 1.6rem; margin-bottom: 15px;">خدا کرے تیرا میرا رشتہ ایسے ہی نبھائے ✨</div>
+                <div style="font-size: 1.6rem; margin-bottom: 15px;">تو غصہ بھی کرے، پر پھر سے سینے سے لگائے 💕</div>
+                <div style="font-size: 1.6rem; margin-bottom: 15px;">مانا کہ رلا دیتے ہو کبھی اکیلا چھوڑ کر 😢</div>
+                <div style="font-size: 1.8rem; color: #dc143c; font-weight: bold;">پر تیرے جیسا کوئی اور مجھے 'پری' کیسے بنائے؟ 🧚‍♀️💖</div>
+            </div>
+
+            <div class="cute-emojis" style="margin-top: 30px;">🌈💖🐸🐼🕯️✨💕 I love you forever! 💋</div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="cursor"></div>
+
+    <script>
+        // Rain Effect
+        function createRain() {
+            const rain = document.getElementById('rain');
+            for(let i = 0; i < 100; i++) {
+                const drop = document.createElement('div');
+                drop.className = 'raindrop';
+                drop.style.left = Math.random() * 100 + '%';
+                drop.style.animationDuration = (Math.random() * 0.5 + 0.5) + 's';
+                drop.style.animationDelay = Math.random() * 2 + 's';
+                rain.appendChild(drop);
+            }
+        }
+
+        // Wind Effect
+        function createWind() {
+            const wind = document.getElementById('wind');
+            const leaves = ['🍃', '🌱', '🍂', '🌿'];
+            for(let i = 0; i < 20; i++) {
+                const leaf = document.createElement('div');
+                leaf.className = 'leaf';
+                leaf.innerHTML = leaves[Math.floor(Math.random() * leaves.length)];
+                leaf.style.left = Math.random() * 100 + '%';
+                leaf.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                leaf.style.animationDelay = Math.random() * 5 + 's';
+                leaf.style.top = Math.random() * 100 + '%';
+                wind.appendChild(leaf);
+            }
+        }
+
+        // Open Message
+        function openMessage() {
+            const overlay = document.getElementById('heartOverlay');
+            overlay.classList.add('active');
+            
+            // Add floating hearts
+            createFloatingHearts();
+            
+            // Auto close after 30 seconds or click outside
+            setTimeout(() => {
+                overlay.classList.remove('active');
+            }, 30000);
+        }
+
+        // Floating Hearts
+        function createFloatingHearts() {
+            for(let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '💖';
+                    heart.style.position = 'fixed';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.top = '100vh';
+                    heart.style.fontSize = '2rem';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.zIndex = '25';
+                    heart.style.animation = 'floatUp 4s ease-out forwards';
+                    document.body.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 200);
+            }
+        }
+
+        // Add floatUp animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes floatUp {
+                0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
+                100% { transform: translateY(-100vh) translateX(${Math.random() * 100 - 50}px) rotate(360deg); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Close overlay on click outside
+        document.getElementById('heartOverlay').addEventListener('click', (e) => {
+            if(e.target === e.currentTarget) {
+                e.currentTarget.classList.remove('active');
+            }
+        });
+
+        // Initialize
+        createRain();
+        createWind();
+        setInterval(createRain, 5000); // Refresh rain
+        setInterval(createWind, 10000); // Refresh wind
+    </script>
+</body>
+</html>
